@@ -1,0 +1,367 @@
+:root {
+  --mobile-width: 390px;
+  --black: #000;
+  --white: #fff;
+  --soft-white: rgba(255, 255, 255, 0.82);
+  --line: rgba(255, 255, 255, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #111;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+  background: #111;
+  color: var(--white);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+img {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-site {
+  width: min(100%, var(--mobile-width));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--black);
+  box-shadow: 0 0 55px rgba(0, 0, 0, 0.5);
+}
+
+/* جداکننده‌ی هر Option */
+.option-divider {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 82px;
+  padding:
+    max(18px, env(safe-area-inset-top))
+    18px
+    18px;
+  overflow: hidden;
+  background: var(--black);
+  isolation: isolate;
+}
+
+.option-divider::before,
+.option-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 25%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.48)
+  );
+}
+
+.option-divider::before {
+  left: 0;
+}
+
+.option-divider::after {
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.option-divider span {
+  position: relative;
+  z-index: 1;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* اسلایدر */
+.option-section {
+  background: var(--black);
+  contain: layout paint style;
+}
+
+.watch-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #080808;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  contain: layout paint;
+  isolation: isolate;
+  -webkit-touch-callout: none;
+}
+
+.watch-slider:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: -1px;
+}
+
+.watch-slider.is-dragging {
+  cursor: grabbing;
+}
+
+.slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 310ms cubic-bezier(0.22, 0.78, 0.2, 1);
+}
+
+.slider-track.no-transition {
+  transition: none !important;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c0c0c;
+  contain: strict;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: opacity 160ms linear;
+}
+
+.slide.is-loaded img {
+  opacity: 1;
+}
+
+.image-error {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  padding: 32px;
+  background:
+    radial-gradient(circle at 50% 38%, #252525, #090909 68%);
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.slide.has-error .image-error {
+  display: grid;
+}
+
+/* شماره ریز روی عکس */
+.option-number {
+  position: absolute;
+  z-index: 4;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  min-width: 37px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.37);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-align: center;
+}
+
+/* فلش‌ها */
+.slider-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.34);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    opacity 140ms ease,
+    transform 120ms ease,
+    background 140ms ease;
+}
+
+.slider-arrow:hover {
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.slider-arrow:active {
+  transform: scale(0.9);
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.slider-arrow[disabled] {
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.slider-arrow.prev {
+  left: 12px;
+}
+
+.slider-arrow.next {
+  right: 12px;
+}
+
+.slider-arrow svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+/* راهنمای Swipe و نقاط */
+.slider-ui {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: max(19px, env(safe-area-inset-bottom));
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.swipe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  animation: hintPulse 1.8s ease-in-out infinite;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.watch-slider.has-interacted .swipe-hint {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.swipe-hint::before,
+.swipe-hint::after {
+  content: "‹";
+  font-size: 18px;
+  line-height: 0.6;
+  letter-spacing: 0;
+}
+
+.swipe-hint::after {
+  content: "›";
+}
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.slider-dot {
+  width: 5px;
+  height: 5px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.43);
+  transition:
+    width 240ms ease,
+    background 240ms ease;
+}
+
+.slider-dot.is-active {
+  width: 19px;
+  background: #fff;
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .slider-track,
+  .slider-arrow,
+  .slider-dot,
+  .swipe-hint {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* روی دسکتاپ هم دقیقاً فرم موبایل حفظ می‌شود */
+@media (min-width: 391px) {
+  body {
+    padding-inline: 0;
+  }
+
+  .mobile-site {
+    width: var(--mobile-width);
+  }
+}
